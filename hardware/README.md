@@ -1,23 +1,29 @@
-# PiLPR · Obudowa V5
+# PiLPR · Obudowa V5 Air
 
 [English assembly guide](V5/README.md) · [Instrukcja po polsku](V5/Instrukcja.txt) · [Model STEP](V5/LPR_V5.step) · [Czasy druku](V5/Czasy_druku.txt)
 
-**V5 to domyślna obudowa PiLPR.** Mieści Raspberry Pi 5 z ekranem Waveshare 3,5″ DSI LCD (H), AI HAT+ 2 z radiatorem i radar HLK-LD2415H. Kamera IMX708 pozostaje na osobnym [uchwycie](mocowanie_kamery_imx708.3mf). Ekran jest od strony kierowcy, a antena radaru od strony szyby.
+**V5 Air to domyślna obudowa PiLPR.** Mieści Raspberry Pi 5 z ekranem Waveshare 3,5″ DSI LCD (H), AI HAT+ 2 z radiatorem i radar HLK-LD2415H. Kamera IMX708 pozostaje na osobnym [uchwycie](mocowanie_kamery_imx708.3mf). Ekran jest od strony kierowcy, a antena radaru od strony szyby.
 
-![Obudowa V5 i boczny przepust taśmy](V5/V5_Widok.png)
+![Obudowa V5 Air i boczny przepust taśmy](V5/V5_Widok.png)
 
 ## Co wydrukować
 
 | Plik 3MF | Ile razy | Warstwa | Czas ze startem |
 |---|---:|---:|---:|
-| [01 Korpus](V5/01_Korpus.3mf) | 1 | 0,16 mm | 2 h 15 min |
+| [01 Korpus](V5/01_Korpus.3mf) | 1 | 0,16 mm | 2 h 24 min |
 | [02 Płyta nośna](V5/02_Plyta.3mf) | 1 | 0,20 mm | 41 min |
 | [03 Pokrywa](V5/03_Pokrywa.3mf) | 1 | 0,20 mm | 45 min |
 | [04 Cztery tulejki](V5/04_Tuleje_x4.3mf) | 1 komplet | 0,16 mm | 12 min |
 
-Drukuj w skali 100% w orientacji zapisanej w plikach. Bambu Studio oszacowało 3 h 52 min i 66,64 g ASA na czterech osobnych płytach dla X1 Carbon z dyszą 0,4 mm. Ustawienia do wyceny to 4 obrysy, 5 warstw na górze i na dole, 15% gyroid, bez podpór i brimu. Wybierz profil własnego materiału. Pliki zawierają geometrię.
+Drukuj w skali 100% w orientacji zapisanej w plikach. Bambu Studio oszacowało 4 h 02 min i 65,47 g ASA na czterech osobnych płytach dla X1 Carbon z dyszą 0,4 mm. Ustawienia do wyceny to 4 obrysy, 5 warstw na górze i na dole, 15% gyroid, bez podpór i brimu. Wybierz profil własnego materiału. Pliki zawierają geometrię.
 
-**Stan projektu** · Model V5 przeszedł kontrolę geometrii i cięcie w Bambu Studio. Przymiarka fizyczna jest jeszcze przed nami.
+**Stan projektu** · Model V5 Air przeszedł kontrolę geometrii i cięcie w Bambu Studio. Przymiarka fizyczna jest jeszcze przed nami.
+
+## Chłodzenie
+
+Zostaw fabryczny Raspberry Pi Active Cooler podłączony do złącza FAN. Zapewnij odstęp od szyby i deski przy otworach obok USB-A i pod korpusem. Po stronie przeciwnej do USB-A jest 13 dodatkowych szczelin na wysokości radiatora. Nie zasłaniaj kratek taśmą kamery. Skuteczność chłodzenia wymaga pomiaru po wydruku.
+
+![Wloty przy USB i szczeliny po stronie żeber radiatora](V5/V5_Air.png)
 
 ## Śruby i wkładki
 

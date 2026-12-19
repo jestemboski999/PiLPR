@@ -16,7 +16,7 @@ Funkcje rysujące szukają czcionek VT323 i Press Start 2P (licencja OFL) w `/ho
 
 ## Obudowa PiLPR
 
-Skrypt `enclosure.py` generuje z plików 3MF obudowy widok urządzenia, rysunek rozstrzelony oraz schemat kieszeni w dwóch językach. Na ekran nakłada demonstracyjny obraz `ekran_jazda.png`. Antena, złącza USB i taśma są uproszczone. Układ modułów jest poglądowy.
+Skrypt `enclosure.py` generuje z plików 3MF obudowy widok urządzenia, kratki wentylacyjne V5 Air, rysunek rozstrzelony oraz schemat kieszeni w dwóch językach. Na ekran nakłada demonstracyjny obraz `ekran_jazda.png`. Antena, złącza USB i taśma są uproszczone. Układ modułów jest poglądowy.
 
 Skrypt korzysta z Pythona, VTK, NumPy, Pillow i czcionki VT323. W katalogu głównym repozytorium uruchom poniższe polecenie z własną ścieżką do fontu.
 

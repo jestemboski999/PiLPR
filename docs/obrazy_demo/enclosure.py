@@ -137,7 +137,11 @@ def boards(folder):
 def render(view):
     body = (144,133,164)
     lid = (151,144,177)
-    if view == "tabs":
+    if view in ("intake", "exhaust"):
+        show(mesh(1),body)
+        eye = (-1,-.60,-.33) if view == "intake" else (1,-.46,.44)
+        ctr,span = (2,2.5,-23),130
+    elif view == "tabs":
         show(mesh(3),lid)
         ctr,eye,span = (2,2.5,-50),(.35,-.65,1),108
     elif view in ("exploded", "boards"):
@@ -243,17 +247,18 @@ def save(name):
 if len(sys.argv) > 2:
     render("boards")
 front,rear,exp,tabs = map(render,["front","rear","exploded","tabs"])
+intake, exhaust = map(render, ["intake", "exhaust"])
 win.Finalize()
 for en in (False,True):
     suffix = "_en" if en else ""
-    sheet("ENCLOSURE V5" if en else "OBUDOWA V5",
+    sheet("ENCLOSURE V5 AIR" if en else "OBUDOWA V5 AIR",
           "100 x 80 x 57.6 mm" if en else "100 x 80 x 57,6 mm",948)
     place(front,(500,482),(828,600))
     place(rear,(1420,482),(866,600))
     text(500,857,'WAVESHARE 3.5" DSI (H)',55,vhs.TEKST,"mm")
     text(1420,857,"RADAR  /  HLK-LD2415H",55,vhs.TEKST,"mm")
     save("V5_Widok"+suffix)
-    sheet("ASSEMBLY" if en else "MONTAŻ","V5   /   3MF + STEP",1220)
+    sheet("ASSEMBLY" if en else "MONTAŻ","V5 AIR   /   3MF + STEP",1220)
     place(exp,(960,499),(1920,678))
     labels = [
         (211, "COVER" if en else "POKRYWA", vhs.TEKST),
@@ -302,3 +307,12 @@ for en in (False,True):
         text(1360,339+122*i,f"0{i+1}",51,col)
         text(1455,339+122*i,name,51)
     save("V5_Kieszen"+suffix)
+
+    sheet("VENTILATION" if en else "WENTYLACJA", "V5 AIR   /   ACTIVE COOLER", 980)
+    place(intake,(485,464),(800,578))
+    place(exhaust,(1435,464),(800,578))
+    text(485,818,"USB-A  +  USB-C",56,vhs.CYJAN,"mm")
+    text(1435,818,"HEATSINK SIDE" if en else "STRONA RADIATORA",56,vhs.ZLOTY,"mm")
+    text(485,898,"Keep the lower vents clear" if en else "Zostaw wolne dolne wloty",43,vhs.TEKST,"mm")
+    text(1435,898,"13 extra slots" if en else "13 dodatkowych szczelin",43,vhs.TEKST,"mm")
+    save("V5_Air"+suffix)

@@ -78,7 +78,7 @@ Zaczęło się od pomysłu, żeby kamera za szybą dawała mi znać, kiedy mijam
 
 Na początku projekt używał kamery USB Kurokesu C1 PRO. Ta ścieżka nadal istnieje i włącza się ją ustawieniem `"cam_source": "usb"`.
 
-### Obudowa V5
+### Obudowa V5 Air
 
 ![Obudowa PiLPR z ekranem od strony kierowcy i anteną radaru od strony szyby](hardware/V5/V5_Widok.png)
 
@@ -92,6 +92,10 @@ W obudowie **100 × 80 × 57,6 mm** mieszczą się Raspberry Pi 5, AI HAT+ 2 z r
 ![Pokrywa, radar, płyta nośna, AI HAT+ 2 z radiatorem, Raspberry Pi 5, ekran DSI i korpus](hardware/V5/V5_Montaz.png)
 
 </details>
+
+### Obciążenie i chłodzenie
+
+Obudowa współpracuje z Raspberry Pi Active Cooler. Gdy ekran jest zgaszony i nikt nie ogląda transmisji, aplikacja rysuje tylko okresowe migawki. Detekcja, śledzenie i nagrywanie działają dalej. Rejestrator współdzieli dane RGB z detektorem, zachowując osobne znaczniki czasu. Od 60°C aplikacja nie uruchamia nowych konwersji do MP4 w tle. Podgląd nadal można wywołać po wybraniu filmu.
 
 ## Jak to działa
 
@@ -167,7 +171,7 @@ pi/                         wszystko, co działa na Raspberry Pi
   narzedzia_testowe/        narzędzia testowe i diagnostyczne, w tym lokalna atrapa panelu www
 training/                   budowa zbiorów z ocenionych odczytów, trening i ocena OCR
   hailo/                    skrypty kwantyzacji dla Hailo Dataflow Compiler
-hardware/                   obudowa V5, STEP, pliki do druku i uchwyty
+hardware/                   obudowa V5 Air, STEP, pliki do druku i uchwyty
 docs/                       obrazy, diagramy i notatki techniczne
 ```
 

@@ -78,7 +78,7 @@ I started with a camera behind the windscreen that could tell me when I passed a
 
 The project started with a Kurokesu C1 PRO USB camera. That code path still exists and is selected with `"cam_source": "usb"` in the runtime config.
 
-### V5 enclosure
+### V5 Air enclosure
 
 ![PiLPR with the touchscreen facing the driver and the radar antenna facing the windscreen](hardware/V5/V5_Widok_en.png)
 
@@ -92,6 +92,10 @@ The **100 × 80 × 57.6 mm** enclosure holds the Raspberry Pi 5, AI HAT+ 2 with 
 ![Rear cover, radar, carrier, AI HAT+ 2 with heatsink, Raspberry Pi 5, DSI touchscreen and body](hardware/V5/V5_Montaz_en.png)
 
 </details>
+
+### Power and cooling
+
+The enclosure uses the Raspberry Pi Active Cooler. With the display asleep and no live web viewers, PiLPR renders occasional snapshots while detection, tracking and recording continue. The recorder shares RGB data with the detection pipeline and keeps separate timestamps. At 60 °C or above, the background worker stops starting new MP4 previews. Opening a recording still requests a preview.
 
 ## How it works
 
@@ -167,7 +171,7 @@ pi/                         everything that runs on the Raspberry Pi
   narzedzia_testowe/        test and diagnostic tools, including a local stub of the web panel
 training/                   building datasets from reviewed readings, training and evaluating OCR
   hailo/                    quantisation scripts for the Hailo Dataflow Compiler
-hardware/                   V5 enclosure, STEP, print files and mounts
+hardware/                   V5 Air enclosure, STEP, print files and mounts
 docs/                       images, diagrams and engineering notes
 ```
 

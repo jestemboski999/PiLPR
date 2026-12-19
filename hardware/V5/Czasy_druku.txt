@@ -1,14 +1,14 @@
-LPR V5   /   Bambu Lab X1 Carbon   /   dysza 0,4 mm
+PiLPR V5 Air   /   Bambu Lab X1 Carbon   /   dysza 0,4 mm
 Bambu Studio 02.09.02.65 • Bambu ASA • Textured PEI • 4 obrysy • gyroid 15%
 Góra i dół po 5 warstw. Bez podpór, brimu i lokalnego wzmocnienia gwintu.
 Czasy z nagłówków G-code w formacie godz:min:s. Kolumna „łącznie” uwzględnia start.
 
 Element             Warstwa    Sam druk    Łącznie     ASA
-01 Korpus           0.16 mm    2:07:12     2:14:34    40.51 g
+01 Korpus           0.16 mm    2:16:41     2:24:03    39.34 g
 02 Płyta nośna      0.20 mm    0:34:03     0:41:19     9.14 g
 03 Pokrywa          0.20 mm    0:37:37     0:44:53    16.43 g
 04 Tulejki ×4       0.16 mm    0:04:17     0:11:39     0.56 g
-RAZEM                          3:23:09     3:52:25    66.64 g
+RAZEM                          3:32:38     4:01:54    65.47 g
 
 Drukuj każdy plik tylko raz.
 Czas może się zmienić w zależności od nagrzania stołu, kalibracji, podpór i ustawień profilu.

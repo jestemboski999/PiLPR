@@ -1,10 +1,18 @@
-PiLPR V5  |  Druk i montaż
+PiLPR V5 Air  |  Druk i montaż
 
 Wydrukuj po jednym egzemplarzu plików 01, 02, 03 i 04.
 Plik 04 zawiera wszystkie cztery tulejki o wysokości 4,54 mm.
 
+CHŁODZENIE
+Korpus Air współpracuje z fabrycznym Raspberry Pi Active Cooler.
+Pozostaw wolne otwory przy USB-A i na spodzie przy USB-C. Na ściance przeciwnej
+do USB-A jest 13 dodatkowych otworów na wysokości żeber radiatora.
+Nie prowadź taśmy kamery po kratce. Przed jazdą porównaj temperatury i obroty
+wentylatora przy tej samej scenie i temperaturze otoczenia. Przepływ w wydruku
+nie został jeszcze zmierzony. Pozostałe wydruki 02–04 są zgodne z V5.
+
 PRZED DRUKIEM
-• Rozmiar V5 wynosi 100 × 80 × 57,6 mm. Kieszeń u góry ma 10,9 mm prześwitu.
+• Rozmiar V5 Air wynosi 100 × 80 × 57,6 mm. Kieszeń u góry ma 10,9 mm prześwitu.
 • W Bambu Studio ustaw skalę 100%, X1 Carbon, dyszę 0,4 oraz właściwy materiał i płytę.
   Orientacja w 3MF jest gotowa. Korpus frontem w dół, pokrywa tyłem w dół.
   Dla ASA punktem wyjścia są 4 obrysy, 5 warstw góra/dół, gyroid 15%.
@@ -41,4 +49,4 @@ MONTAŻ
    Pokrywa powinna osiąść bez użycia śrub. Dokręć 4 × M3 × 12 po przekątnej.
    Gwint przyssawki ¼″-20 jest wydrukowany w plastiku. Wkręcaj ręką.
 7. Przed jazdą sprawdź obraz, radar, temperatury pod obciążeniem i mocowanie.
-   Prototyp V5 nie przeszedł fizycznej próby nagrzania, drgań ani obciążenia.
+   Prototyp V5 Air nie przeszedł fizycznej próby nagrzania, drgań ani obciążenia.

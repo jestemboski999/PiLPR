@@ -1,23 +1,29 @@
-# PiLPR V5 enclosure
+# PiLPR V5 Air enclosure
 
 [Polska instrukcja](../README.md) · [Fusion-compatible STEP](LPR_V5.step) · [Assembly diagram](V5_Montaz_en.png)
 
-V5 is the default PiLPR enclosure for Raspberry Pi 5, a Waveshare 3.5″ DSI LCD (H) touchscreen, an AI HAT+ 2 with heatsink and an HLK-LD2415H radar. The display faces the driver. The antenna faces the windscreen. The IMX708 uses a [separate camera mount](../mocowanie_kamery_imx708.3mf).
+V5 Air is the default PiLPR enclosure for Raspberry Pi 5, a Waveshare 3.5″ DSI LCD (H) touchscreen, an AI HAT+ 2 with heatsink and an HLK-LD2415H radar. The display faces the driver. The antenna faces the windscreen. The IMX708 uses a [separate camera mount](../mocowanie_kamery_imx708.3mf).
 
-![V5 enclosure and camera ribbon opening](V5_Widok_en.png)
+![V5 Air enclosure and camera ribbon opening](V5_Widok_en.png)
 
 ## Print list
 
 | Part | Quantity | Layer height | ASA estimate |
 |---|---:|---:|---:|
-| [01 Body](01_Korpus.3mf) | 1 | 0.16 mm | 40.51 g |
+| [01 Body](01_Korpus.3mf) | 1 | 0.16 mm | 39.34 g |
 | [02 Carrier](02_Plyta.3mf) | 1 | 0.20 mm | 9.14 g |
 | [03 Rear cover](03_Pokrywa.3mf) | 1 | 0.20 mm | 16.43 g |
 | [04 Radar spacers](04_Tuleje_x4.3mf) | 1 set of four | 0.16 mm | 0.56 g |
 
-Print at 100% in the supplied orientation. These 3MF files contain geometry. Select your printer and material profile. Bambu Studio estimated 3 h 52 min and 66.64 g across four jobs on an X1 Carbon with a 0.4 mm nozzle, ASA, four walls, five top and bottom layers, 15% gyroid, no brim and no supports.
+Print at 100% in the supplied orientation. These 3MF files contain geometry. Select your printer and material profile. Bambu Studio estimated 4 h 02 min and 65.47 g across four jobs on an X1 Carbon with a 0.4 mm nozzle, ASA, four walls, five top and bottom layers, 15% gyroid, no brim and no supports.
 
-**Build status** · V5 has passed CAD and slicing checks. A physical fit test is still pending.
+**Build status** · V5 Air has passed CAD and slicing checks. A physical fit test is still pending.
+
+## Cooling
+
+Keep the Raspberry Pi Active Cooler connected to the FAN header. Leave clearance around the vents beside USB-A and below the body. The opposite side has 13 extra slots at heatsink height. Keep the camera ribbon clear of the vents. Cooling performance still needs to be measured with the printed case.
+
+![USB-side inlets and the vents facing the cooler fins](V5_Air_en.png)
 
 ## Fasteners
 

@@ -552,6 +552,22 @@ def _get_output_name() -> str:
     return ""
 
 
+def _ekran_zgaszony_na_starcie() -> bool:
+    """wlr-randr może podawać Enabled: yes także po wlopm --off."""
+    import subprocess as _sp
+    if os.environ.get("LPR_HEADLESS"):
+        return False
+    try:
+        nazwa = _get_output_name()
+        if not nazwa:
+            return False
+        stan = _sp.check_output(["wlopm"], env=_wayland_env(), text=True,
+                                stderr=_sp.DEVNULL, timeout=2)
+        return any(linia.split() == [nazwa, "off"] for linia in stan.splitlines())
+    except (OSError, _sp.SubprocessError):
+        return False
+
+
 def _ekran_zasilanie(wlacz: bool) -> bool:
     """Gasi / budzi panel przez wlr-output-power-management (`wlopm`).
     05.10: panel Waveshare 3.5" DSI nie ma sterowania podświetleniem
@@ -1655,6 +1671,15 @@ def _patch_picamera_thread() -> None:
                 buffer_duration = Gst.util_uint64_scale_int(1, Gst.SECOND, 30)
                 buffer.pts = frame_count * buffer_duration
                 buffer.duration = buffer_duration
+                # Drugi nagłówek GstBuffer ma własne PTS. Dane RGB dzielimy
+                # przed push, dopóki żaden z potoków nie używa bufora.
+                dbuf = None
+                if take_dash and dash_data is frame:
+                    try:
+                        dbuf = buffer.copy_region(Gst.BufferCopyFlags.MEMORY,
+                                                  0, buffer.get_size())
+                    except (AttributeError, TypeError, RuntimeError):
+                        pass  # starsze GI: zapasowa kopia poniżej
                 ret = appsrc.emit("push-buffer", buffer)
                 if ret == Gst.FlowReturn.FLUSHING:
                     break
@@ -1704,7 +1729,8 @@ def _patch_picamera_thread() -> None:
                                   f"opóźnienie sensora {time.monotonic() - dash_t0:.3f} s "
                                   f"(SensorTimestamp {dash_t0:.3f}, monotonic "
                                   f"{time.monotonic():.3f})", flush=True)
-                        dbuf = Gst.Buffer.new_wrapped(dash_data.tobytes())
+                        if dbuf is None:
+                            dbuf = Gst.Buffer.new_wrapped(dash_data.tobytes())
                         dbuf.pts = max(0, int((_dtm - dash_t0) * 1_000_000_000))
                         dbuf.duration = dash_dur
                         dash_count += 1
@@ -4445,10 +4471,10 @@ class LprApp(GStreamerDetectionApp):
         self._is_fullscreen = True
         # wygaszanie ekranu (05.10): ostatnia aktywność (dotyk/klawisz/
         # tablica w kadrze), stan, blokada na dotknięcie, które obudziło
-        self._ekran_wyl = False
+        self._ekran_wyl = _ekran_zgaszony_na_starcie()
         self._ekran_aktywnosc = time.monotonic()
         self._ekran_dotyk_t = 0.0        # ustawia _dotyk_watek (evdev)
-        self._ekran_wyl_t = 0.0
+        self._ekran_wyl_t = self._ekran_aktywnosc if self._ekran_wyl else 0.0
         self._ekran_laska_do = 0.0       # po obudzeniu: ignoruj dotyk 0,8 s
         if not os.environ.get("LPR_HEADLESS"):
             threading.Thread(target=_dotyk_watek, args=(self,), daemon=True,
@@ -8186,6 +8212,19 @@ def _splash_mpv_stop() -> None:
         _zglos("mpv_stop", e)
 
 
+def _podglad_potrzebny(stan, teraz: float) -> bool:
+    """Przy uśpionym ekranie zostaw podgląd WWW i migawki, bez zmiany FPS detekcji."""
+    if not getattr(_diag_ref.get("app"), "_ekran_wyl", False):
+        return True
+    # Zachowaj pełną płynność dla aktywnego strumienia WWW.
+    if getattr(stan.web_server, "_viewers", 0):
+        return True
+    if teraz - getattr(stan, "_ostatnia_migawka", -1.0) < .48:
+        return False
+    stan._ostatnia_migawka = teraz
+    return True
+
+
 def app_callback(element, buffer, user_data: LprState) -> None:
     global _stat_cb_count
     if buffer is None:
@@ -8203,11 +8242,10 @@ def app_callback(element, buffer, user_data: LprState) -> None:
     if buffer.pts:
         _diag_zapisz_locie(_kamera_klatka - int(buffer.pts // _PTS_KLATKA_NS))
 
-    frame_rgb = None
-    if user_data.use_frame:
-        frame_rgb = _klatka_rgb_z_bufora(buffer, fmt, w, h)
-    if frame_rgb is None:
+    if not user_data.use_frame:
         return
+    podglad = _podglad_potrzebny(user_data, _cb_start)
+    frame_rgb = None
 
     # 24.09: bufor z potoku to `lores` (1280×720) — do detekcji i podglądu.
     # Do wycinków, OCR, zdjęć, FOTO i ekspozycji bierzemy PEŁNĄ klatkę main
@@ -8217,6 +8255,11 @@ def app_callback(element, buffer, user_data: LprState) -> None:
     global _pierscien_brak
     fc_kam = int(buffer.pts // _PTS_KLATKA_NS) if buffer.pts is not None else -1
     full_rgb = _pierscien_wez(fc_kam)
+    # Gdy brakuje klatki main, lores jest obowiązkowy nawet przy zgaszonym ekranie.
+    if podglad or full_rgb is None:
+        frame_rgb = _klatka_rgb_z_bufora(buffer, fmt, w, h)
+        if frame_rgb is None and full_rgb is None:
+            return
     if full_rgb is None:
         full_rgb, fw, fh = frame_rgb, w, h
         if _pierscien:
@@ -8261,6 +8304,10 @@ def app_callback(element, buffer, user_data: LprState) -> None:
     # liczą się względem pełnej klatki — bez zmian
     user_data.track_mgr.update(dets, full_rgb, fw, fh, fc, now)
     _cb_t2 = time.monotonic()          # koniec: sledzenie + wycinki + OCR
+    if frame_rgb is None or not podglad:
+        _cb_zapisz_czas(time.monotonic() - _cb_start, _cb_start, _cb_t1, _cb_t2,
+                        len(dets), pominieto=False)
+        return
 
     # ── PODGLĄD W OSOBNYM WĄTKU (24.09.2026) ─────────────────────────────────
     # Do 24.09 ten callback — czyli WĄTEK POTOKU GStreamera — zmniejszał
@@ -14665,7 +14712,10 @@ def _dashcam_janitor_przebieg(base: Path, limit: int) -> None:
         # gdy trwa już transkodowanie na żądanie (klik w www) ALBO gdy
         # CPU zajęte (jazda z OCR) — transkodowanie podbijało chwilowo
         # do ~90% i przycinało fps; na postoju backlog się nadrobi
-        if not _rec_prep_jobs and _psutil.cpu_percent(interval=0.5) < 55:
+        # W cieple zostaw zapas na detekcję. Ścieżka rec-prep w WWW nadal
+        # przygotowuje każdy wybrany film na żądanie.
+        if (0 < _stat_cpu_temp < 60 and not _rec_prep_jobs
+                and _psutil.cpu_percent(interval=0.5) < 55):
             for p in segs:
                 try:
                     if time.time() - p.stat().st_mtime < DASHCAM_SEG_SEC + 15:
