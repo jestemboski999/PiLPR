@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero_en.png" alt="PiLPR: the device screen and the web panel on a phone" width="100%">
+  <img src="docs/images/hero_en.png" alt="PiLPR, the device screen and the web panel on a phone" width="100%">
 </p>
 
 <p align="center">
@@ -7,14 +7,13 @@
   <a href="#what-it-does">Features</a> &nbsp;·&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
   <a href="#hardware">Hardware</a> &nbsp;·&nbsp;
+  <a href="hardware/V5/README.md">3D printing</a> &nbsp;·&nbsp;
   <a href="#running-it">Running it</a>
 </p>
 
-PiCamera, which calls itself PiLPR on its own screen, began with a small idea. A camera behind the windscreen reads the plates of passing cars, and when you drive past friends or family it tells you, so you can give them a call. It grew from there into a complete in-car system that I have been building and driving with for months.
+**PiLPR is a Raspberry Pi 5 dashcam that reads licence plates and measures the speed of passing vehicles.** The touchscreen shows live video and alerts. You can browse recordings and plate history from your phone. Everything runs locally, without an account or cloud service.
 
-It records like any dashcam. It reads plates in real time on a Hailo-10H accelerator and checks them against lists you keep yourself. It plays spoken alerts through the built-in speaker or the car's Bluetooth audio. With a small 24 GHz radar at the front it measures the speed of passing cars and takes a speed-camera style photo of anyone over the limit, which was the reason for the last addition: people drive far too fast through my neighbourhood.
-
-Everything runs on the Pi. There is no cloud and no account, just the touch screen in the car and a web panel on your phone.
+I started with a camera behind the windscreen that could tell me when I passed a friend. Later I added a 24 GHz radar to find out how fast people drive through my neighbourhood.
 
 <table>
   <tr>
@@ -81,13 +80,11 @@ The project started with a Kurokesu C1 PRO USB camera. That code path still exis
 
 ### V5 enclosure
 
-[Print files and assembly guide](hardware/V5/README.md) · [STEP model for Fusion](hardware/V5/LPR_V5.step) · [Component layout](hardware/V5/V5_Montaz.png)
+![PiLPR with the touchscreen facing the driver and the radar antenna facing the windscreen](hardware/V5/V5_Widok_en.png)
 
-The default **V5** enclosure houses the Raspberry Pi 5, Waveshare 3.5″ DSI LCD (H) touchscreen, AI HAT+ 2 with heatsink and HLK-LD2415H radar. The display faces the driver and the radar antenna faces the windscreen. The IMX708 camera uses a separate mount. With the cover off, lay its ribbon cable in the side opening next to the USB-A ports.
+The **100 × 80 × 57.6 mm** enclosure holds the Raspberry Pi 5, AI HAT+ 2 with heatsink, touchscreen and radar. The IMX708 mounts separately so you can aim the camera independently of the display. Its ribbon cable exits next to the USB-A ports.
 
-![PiLPR V5 touchscreen side and camera ribbon exit](hardware/V5/V5_Widok.png)
-
-V5 measures **100 × 80 × 57.6 mm**, 8 mm shorter than the assembled V4. Eight locating tabs support the vented walls. The V5 model has passed CAD checks and slicing in Bambu Studio. A physical fit test of V5 is still pending.
+[3MF files and assembly guide](hardware/V5/README.md) · [STEP model](hardware/V5/LPR_V5.step) · [Exploded view](hardware/V5/V5_Montaz_en.png)
 
 ## How it works
 

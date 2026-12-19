@@ -13,3 +13,13 @@ Wszystkie ilustracje w `docs/images` powstały bez prawdziwych nagrań i bez pra
 Funkcje rysujące szukają czcionek VT323 i Press Start 2P (licencja OFL) w `/home/admin/hailo-apps/local_resources/web/`, tak jak na malince.
 - `hero.py` składa grafikę otwierającą README z renderu ekranu i zrzutu z telefonu (`python hero.py pl` lub `en`).
 - `scene_szafa.py` i `hero_szafa.py` to alternatywny styl „szafy grającej” (malowane czarne szkło, palmy, latarnie-gwiazdy). Włącza się go zmiennymi `LPR_DEMO_STYL=szafa` i `LPR_DEMO_OUT=<katalog>` dla `render_device.py`, `webdemo.py` i `shot2.js`; bez nich skrypty działają jak dotąd.
+
+## Obudowa PiLPR
+
+Skrypt `enclosure.py` generuje z plików 3MF obudowy widok urządzenia, rysunek rozstrzelony oraz schemat kieszeni w dwóch językach. Na ekran nakłada demonstracyjny obraz `ekran_jazda.png`. Antena, złącza USB i taśma są uproszczone. Układ modułów jest poglądowy.
+
+Skrypt korzysta z Pythona, VTK, NumPy, Pillow i czcionki VT323. W katalogu głównym repozytorium uruchom poniższe polecenie z własną ścieżką do fontu.
+
+```sh
+python docs/obrazy_demo/enclosure.py /path/to/VT323-Regular.ttf
+```

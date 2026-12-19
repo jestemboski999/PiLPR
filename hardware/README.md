@@ -15,15 +15,28 @@
 | [03 Pokrywa](V5/03_Pokrywa.3mf) | 1 | 0,20 mm | 45 min |
 | [04 Cztery tulejki](V5/04_Tuleje_x4.3mf) | 1 komplet | 0,16 mm | 12 min |
 
-Drukuj w skali 100% w orientacji zapisanej w plikach. Bambu Studio oszacowało 3 h 52 min i 66,64 g ASA na czterech osobnych płytach dla X1 Carbon z dyszą 0,4 mm. Ustawienia do wyceny to 4 obrysy, 5 warstw góra/dół, 15% gyroid, bez podpór i brimu. Wybierz profil własnego materiału. Pliki zawierają geometrię.
+Drukuj w skali 100% w orientacji zapisanej w plikach. Bambu Studio oszacowało 3 h 52 min i 66,64 g ASA na czterech osobnych płytach dla X1 Carbon z dyszą 0,4 mm. Ustawienia do wyceny to 4 obrysy, 5 warstw na górze i na dole, 15% gyroid, bez podpór i brimu. Wybierz profil własnego materiału. Pliki zawierają geometrię.
 
-**Przejście z V4** wymaga części 01–03 z V5. Tulejki, śruby i dystanse ze złożonej V4 można wykorzystać ponownie. W V5 górne mocowania są niżej, zmieniła się pozycja radaru i dodano wybrania na osiem języczków. Do tej pory fizycznie złożono V4. W V5 sprawdzono geometrię i cięcie w slicerze.
+**Stan projektu** · Model V5 przeszedł kontrolę geometrii i cięcie w Bambu Studio. Przymiarka fizyczna jest jeszcze przed nami.
 
-## Przymiarka i montaż
+## Śruby i wkładki
+
+| Mocowanie | Śruby | Wkładki termiczne | Otwór pod wkładkę |
+| ---|---|---|--- |
+| Pokrywa | 4 × M3 × 12 mm | 4 × M3, długość 5–6 mm | Ø4,1 × 7 mm w korpusie |
+| Radar | 4 × M2 × 12 mm | 4 × M2, długość 4 mm | Ø3,15 × 4,6 mm w płycie |
+
+## Górna kieszeń
 
 Wymiary zewnętrzne wynoszą 100 × 80 × 57,6 mm. Kieszeń nad ekranem ma 10,9 mm wysokości. Układ zakłada głośnik oddzielony od skróconej płytki wzmacniacza Adafruit STEMMA Speaker 3885. Pełna płytka ma inne wymiary. Sprawdź wystające luty i wtyczki. Do przymiarki służą opcjonalne próbki [kieszeni](V5/Proby/Kieszen.3mf) i [przepustu taśmy](V5/Proby/Przepust.3mf).
 
-![Języczki pokrywy, widok rozstrzelony i układ górnej kieszeni](V5/V5_Montaz.png)
+![Widok z góry na przetwornicę, głośnik, baterię RTC i wzmacniacz](V5/V5_Kieszen.png)
+
+Patrząc od góry, ustaw ekran od swojej strony i USB-A po lewej. Przymierz głośnik przy kratce, a przetwornicę po drugiej stronie gniazda ¼″-20. Za nimi ułóż wzmacniacz i baterię RTC.
+
+### Kolejność montażu
+
+![Pokrywa, radar, płyta nośna i korpus w kolejności od szyby do ekranu](V5/V5_Montaz.png)
 
 1. Przy odłączonym zasilaniu wtop cztery inserty M3 długości 5–6 mm w narożniki korpusu od tyłu. Cztery M2 długości 4 mm wtop w krótkie kołnierze płyty od strony HAT. Pełne podpory pozostaw bez wkładek.
 2. Przymierz moduły, podłącz ekran, Pi i HAT na dystansach 18 mm. Ułóż taśmę kamery 16 mm w otwartym przepuście 23 × 6 mm przy USB-A. Sprawdź, czy płyta nie przyciska taśmy.

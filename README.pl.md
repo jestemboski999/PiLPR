@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.png" alt="PiLPR: ekran urządzenia i panel www w telefonie" width="100%">
+  <img src="docs/images/hero.png" alt="PiLPR, ekran urządzenia i panel www w telefonie" width="100%">
 </p>
 
 <p align="center">
@@ -7,14 +7,13 @@
   <a href="#co-potrafi">Funkcje</a> &nbsp;·&nbsp;
   <a href="#jak-to-działa">Jak to działa</a> &nbsp;·&nbsp;
   <a href="#sprzęt">Sprzęt</a> &nbsp;·&nbsp;
+  <a href="hardware/README.md">Druk 3D</a> &nbsp;·&nbsp;
   <a href="#uruchomienie">Uruchomienie</a>
 </p>
 
-PiCamera, które na swoim ekranie przedstawia się jako PiLPR, zaczęło się od małego pomysłu. Kamera za szybą czyta tablice mijanych aut, a kiedy przejeżdżasz obok znajomych albo rodziny, daje ci znać, żebyś mógł do nich zadzwonić. Z tego wyrósł kompletny system do auta, który od miesięcy buduję i z którym jeżdżę.
+**PiLPR to wideorejestrator na Raspberry Pi 5, który rozpoznaje tablice rejestracyjne i mierzy prędkość mijanych pojazdów.** Obraz i komunikaty widzisz na ekranie dotykowym w aucie. Nagrania i historię odczytów możesz przeglądać z telefonu. Wszystko działa lokalnie, bez konta i chmury.
 
-Nagrywa jak każdy wideorejestrator. Czyta tablice w czasie rzeczywistym na akceleratorze Hailo-10H i sprawdza je z listami, które prowadzisz sam. Komunikaty głosowe odtwarza przez wbudowany głośnik albo Bluetooth w samochodzie. Z małym radarem 24 GHz z przodu mierzy prędkość przejeżdżających aut i robi zdjęcie w stylu fotoradaru każdemu, kto jedzie za szybko. To ostatni dodatek i wziął się stąd, że na moim osiedlu ludzie jeżdżą o wiele za szybko.
-
-Wszystko działa na malince. Nie ma chmury ani konta, jest ekran dotykowy w aucie i panel www w telefonie.
+Zaczęło się od pomysłu, żeby kamera za szybą dawała mi znać, kiedy mijam znajomych. Później dołożyłem radar 24 GHz, żeby sprawdzić, jak szybko kierowcy przejeżdżają przez moje osiedle.
 
 <table>
   <tr>
@@ -81,13 +80,11 @@ Na początku projekt używał kamery USB Kurokesu C1 PRO. Ta ścieżka nadal ist
 
 ### Obudowa V5
 
-[Pliki do druku i montaż](hardware/README.md) · [Model STEP do Fusion](hardware/V5/LPR_V5.step) · [Rozmieszczenie modułów](hardware/V5/V5_Montaz.png)
+![Obudowa PiLPR z ekranem od strony kierowcy i anteną radaru od strony szyby](hardware/V5/V5_Widok.png)
 
-Domyślna obudowa **V5** mieści Raspberry Pi 5, ekran dotykowy Waveshare 3,5″ DSI LCD (H), AI HAT+ 2 z radiatorem i radar HLK-LD2415H. Ekran jest skierowany do kierowcy, a antena radaru do szyby. Kamera IMX708 ma osobny uchwyt. Taśmę kamery wkłada się od strony otwartej pokrywy przez wycięcie obok USB-A.
+W obudowie **100 × 80 × 57,6 mm** mieszczą się Raspberry Pi 5, AI HAT+ 2 z radiatorem, ekran i radar. Kamerę IMX708 mocujesz osobno, żeby ustawić kadr niezależnie od ekranu. Taśmę kamery wyprowadzasz obok USB-A.
 
-![Obudowa PiLPR V5 od strony ekranu i przepust taśmy kamery](hardware/V5/V5_Widok.png)
-
-V5 ma **100 × 80 × 57,6 mm**. W porównaniu ze złożoną V4 jest o 8 mm niższa. Osiem języczków prowadzi pokrywę i podpiera ścianki przy wentylacji. Geometria V5 przeszła kontrolę CAD i cięcie w Bambu Studio. Pierwsza przymiarka fizyczna V5 jest jeszcze przed nami.
+[Pliki 3MF i instrukcja montażu](hardware/README.md) · [Model STEP](hardware/V5/LPR_V5.step) · [Widok rozstrzelony](hardware/V5/V5_Montaz.png)
 
 ## Jak to działa
 
