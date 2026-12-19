@@ -1,0 +1,46 @@
+﻿PiLPR V5  |  Montaż po przesiadce z V4
+
+Wydrukuj 01, 02 i 03. Zachowaj 4 tulejki 4,54 mm z V4 lub wydrukuj jeden komplet 04.
+Korpus, płyta i pokrywa V4 nie pasują do części V5. Zmieniły się górne mocowania,
+okno radaru i wybrania na języczki. Śruby, gwint ¼″-20 i wysokość dystansów bez zmian.
+
+PRZED DRUKIEM
+• Rozmiar V5 wynosi 100 × 80 × 57,6 mm. Kieszeń u góry ma 10,9 mm prześwitu.
+• W Bambu Studio ustaw skalę 100%, X1 Carbon, dyszę 0,4 oraz właściwy materiał i płytę.
+  Orientacja w 3MF jest gotowa. Korpus frontem w dół, pokrywa tyłem w dół.
+  Dla ASA punktem wyjścia są 4 obrysy, 5 warstw góra/dół, gyroid 15%.
+  Warstwy 0,16 mm dla 01 i 04 oraz 0,20 mm dla 02 i 03.
+  Przy gnieździe przyssawki warto zwiększyć lokalnie liczbę obrysów do 8.
+• Opcjonalne próbki w Proby nie są częściami montażowymi.
+  Przepust to krótki odcinek ścianki przy USB-A. Kieszen to cały górny wycinek
+  korpusu bez płyty nośnej. Przydaje się, gdy nie znasz wymiarów elektroniki.
+  Jeśli moduły są pod ręką, najpierw je zmierz. Możesz pominąć próbki.
+• Sprawdzone obwiednie w kolejności szerokość × głębokość × wysokość
+  przetwornica 39,4 × 19,5 × 9 mm, głośnik 30 × 20 × 5 mm,
+  przycięty wzmacniacz 30,5 × 15 × 7 mm, RTC Ø20 × 4 mm.
+  To założenia do przymiarki. Wlicz luty, wtyki, izolację i taśmę klejącą.
+  Przy przetwornicy i wzmacniaczu miejscami zostaje kilka dziesiątych mm.
+  W razie braku miejsca na RTC pozostaje płaskie pole na płycie jak w V4.
+
+MONTAŻ
+1. Odłącz zasilanie. Przymierz puste części. Osiem języczków pokrywy przechodzi
+   przez wybrania płyty i opiera się o ścianki przy nacisku. Nie wymagają wyginania
+   ani zatrzaskiwania. W razie oporu sprawdź nadlew na pierwszej warstwie.
+2. Wtop 4 inserty M3 długości 5–6 mm w korpus od tyłu (otwory Ø4,1 × 7).
+   Wtop 4 inserty M2 długości 4 mm w krótkie kołnierze płyty od strony HAT
+   (otwory Ø3,15 × 4,6). Pełne podpory i narożniki płyty bez wkładek.
+3. Przymierz górną kieszeń zgodnie z V5_Montaz.png. Głośnik membraną do kratki.
+   Przymocuj moduły po sprawdzeniu przewodów i położenia kołnierzy.
+4. Podłącz ekran, Pi i HAT jak w V4, z dystansami 18 mm. USB-C u dołu.
+   Taśmę 16 mm wyprowadź otwartym wybraniem 23 × 6 mm na ścianie USB-A.
+   Środek przejścia leży 22 mm od dolnej krawędzi. Ułóż taśmę w łagodnym łuku.
+   Przed podaniem zasilania sprawdź dotychczas przytrzaśnięty odcinek taśmy.
+5. Przykręć radar do płyty. Od strony anteny włóż 4 śruby M2 × 12 przez PCB,
+   tulejki i płytę do insertów. Podłącz J4 przed zamknięciem. Antena do szyby.
+   Radar jest 2 mm niżej niż w V4. Pilnuj luzu przewodu przy górnym wycięciu.
+6. Przyłóż płytę podporami do łbów śrub HAT. Sprawdź radiator i luz stosu.
+   Pokrywa powinna osiąść bez użycia śrub. Dokręć 4 × M3 × 12 po przekątnej.
+   Gwint przyssawki pozostaje w plastiku. Jego oś przesunięto o 3,8 mm w stronę
+   przeciwną do USB-A, by wygospodarować miejsce na przetwornicę.
+7. Przed jazdą sprawdź obraz, radar, temperatury pod obciążeniem i mocowanie.
+   Prototyp V5 nie przeszedł fizycznej próby nagrzania, drgań ani obciążenia.

@@ -12,7 +12,7 @@
 
 PiCamera, which calls itself PiLPR on its own screen, began with a small idea. A camera behind the windscreen reads the plates of passing cars, and when you drive past friends or family it tells you, so you can give them a call. It grew from there into a complete in-car system that I have been building and driving with for months.
 
-It records like any dashcam. It reads plates in real time on a Hailo-10H accelerator and checks them against lists you keep yourself. It speaks to you through the car's Bluetooth audio. With a small 24 GHz radar at the front it measures the speed of passing cars and takes a speed-camera style photo of anyone over the limit, which was the reason for the last addition: people drive far too fast through my neighbourhood.
+It records like any dashcam. It reads plates in real time on a Hailo-10H accelerator and checks them against lists you keep yourself. It plays spoken alerts through the built-in speaker or the car's Bluetooth audio. With a small 24 GHz radar at the front it measures the speed of passing cars and takes a speed-camera style photo of anyone over the limit, which was the reason for the last addition: people drive far too fast through my neighbourhood.
 
 Everything runs on the Pi. There is no cloud and no account, just the touch screen in the car and a web panel on your phone.
 
@@ -70,20 +70,24 @@ Everything runs on the Pi. There is no cloud and no account, just the touch scre
 | Part | Model | Role |
 |---|---|---|
 | Computer | Raspberry Pi 5, 8 GB | everything |
-| AI accelerator | Hailo-10H, M.2 | plate and vehicle detection, optional OCR |
+| AI accelerator | Raspberry Pi AI HAT+ 2 (Hailo-10H) | plate and vehicle detection, optional OCR |
 | Camera | Arducam IMX708 HDR (B0310) with a 25 mm lens, CSI | 2304×1296 at 30 fps, hardware HDR |
 | Radar | HLK-LD2415H, 24 GHz CW Doppler, UART | speed only, ±1 km/h, range up to about 180 m |
-| Display | small touch screen (800×480 by default, the real size is read from DRM) | live view and tile menu |
-| Audio | PAM8302 amplifier on the Pi's PWM audio, or the car's head unit over Bluetooth | spoken alerts |
+| Display | Waveshare 3.5″ DSI LCD (H) touchscreen | live view and tile menu |
+| Audio | Adafruit STEMMA Speaker (PAM8302) on GPIO12 (PWM), or the car's head unit over Bluetooth | spoken alerts |
 | Storage | USB stick | photos, database, recordings, backups |
 
 The project started with a Kurokesu C1 PRO USB camera. That code path still exists and is selected with `"cam_source": "usb"` in the runtime config.
 
-Printable mounts for the Pi, the camera and the front module are in [hardware/](hardware) (3MF and STL).
+### V5 enclosure
 
-<p align="center">
-  <img src="docs/images/uchwyty_3d.png" alt="3D printed mounts" width="100%">
-</p>
+[Print files and assembly guide](hardware/V5/README.md) · [STEP model for Fusion](hardware/V5/LPR_V5.step) · [Component layout](hardware/V5/V5_Montaz.png)
+
+The default **V5** enclosure houses the Raspberry Pi 5, Waveshare 3.5″ DSI LCD (H) touchscreen, AI HAT+ 2 with heatsink and HLK-LD2415H radar. The display faces the driver and the radar antenna faces the windscreen. The IMX708 camera uses a separate mount. With the cover off, lay its ribbon cable in the side opening next to the USB-A ports.
+
+![PiLPR V5 touchscreen side and camera ribbon exit](hardware/V5/V5_Widok.png)
+
+V5 measures **100 × 80 × 57.6 mm**, 8 mm shorter than the assembled V4. Eight locating tabs support the vented walls. The V5 model has passed CAD checks and slicing in Bambu Studio. A physical fit test of V5 is still pending.
 
 ## How it works
 
@@ -159,7 +163,7 @@ pi/                         everything that runs on the Raspberry Pi
   narzedzia_testowe/        test and diagnostic tools, including a local stub of the web panel
 training/                   building datasets from reviewed readings, training and evaluating OCR
   hailo/                    quantisation scripts for the Hailo Dataflow Compiler
-hardware/                   3D printable mounts
+hardware/                   V5 enclosure, STEP, print files and mounts
 docs/                       images, diagrams and engineering notes
 ```
 

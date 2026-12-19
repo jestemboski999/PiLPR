@@ -12,7 +12,7 @@
 
 PiCamera, które na swoim ekranie przedstawia się jako PiLPR, zaczęło się od małego pomysłu. Kamera za szybą czyta tablice mijanych aut, a kiedy przejeżdżasz obok znajomych albo rodziny, daje ci znać, żebyś mógł do nich zadzwonić. Z tego wyrósł kompletny system do auta, który od miesięcy buduję i z którym jeżdżę.
 
-Nagrywa jak każdy wideorejestrator. Czyta tablice w czasie rzeczywistym na akceleratorze Hailo-10H i sprawdza je z listami, które prowadzisz sam. Mówi do ciebie przez Bluetooth w samochodzie. Z małym radarem 24 GHz z przodu mierzy prędkość przejeżdżających aut i robi zdjęcie w stylu fotoradaru każdemu, kto jedzie za szybko. To ostatni dodatek i wziął się stąd, że na moim osiedlu ludzie jeżdżą o wiele za szybko.
+Nagrywa jak każdy wideorejestrator. Czyta tablice w czasie rzeczywistym na akceleratorze Hailo-10H i sprawdza je z listami, które prowadzisz sam. Komunikaty głosowe odtwarza przez wbudowany głośnik albo Bluetooth w samochodzie. Z małym radarem 24 GHz z przodu mierzy prędkość przejeżdżających aut i robi zdjęcie w stylu fotoradaru każdemu, kto jedzie za szybko. To ostatni dodatek i wziął się stąd, że na moim osiedlu ludzie jeżdżą o wiele za szybko.
 
 Wszystko działa na malince. Nie ma chmury ani konta, jest ekran dotykowy w aucie i panel www w telefonie.
 
@@ -70,20 +70,24 @@ Wszystko działa na malince. Nie ma chmury ani konta, jest ekran dotykowy w auci
 | Element | Model | Do czego |
 |---|---|---|
 | Komputer | Raspberry Pi 5, 8 GB | wszystko |
-| Akcelerator AI | Hailo-10H, M.2 | detekcja tablic i pojazdów, opcjonalnie OCR |
+| Akcelerator AI | Raspberry Pi AI HAT+ 2 (Hailo-10H) | detekcja tablic i pojazdów, opcjonalnie OCR |
 | Kamera | Arducam IMX708 HDR (B0310) z obiektywem 25 mm, CSI | 2304×1296 przy 30 fps, sprzętowy HDR |
 | Radar | HLK-LD2415H, 24 GHz Doppler, UART | tylko prędkość, ±1 km/h, zasięg do ok. 180 m |
-| Ekran | mały ekran dotykowy (domyślnie 800×480, faktyczny rozmiar czytany z DRM) | podgląd i menu kafelkowe |
-| Dźwięk | wzmacniacz PAM8302 na wyjściu PWM malinki albo radio auta przez Bluetooth | komunikaty głosowe |
+| Ekran | Waveshare 3,5″ DSI LCD (H), dotykowy | podgląd i menu kafelkowe |
+| Dźwięk | Adafruit STEMMA Speaker (PAM8302) na GPIO12 (PWM) albo radio auta przez Bluetooth | komunikaty głosowe |
 | Pamięć | pendrive USB | zdjęcia, baza, nagrania, kopie zapasowe |
 
 Na początku projekt używał kamery USB Kurokesu C1 PRO. Ta ścieżka nadal istnieje i włącza się ją ustawieniem `"cam_source": "usb"`.
 
-Uchwyty do druku 3D (malinka, kamera, moduł z przodu) są w [hardware/](hardware), w formatach 3MF i STL.
+### Obudowa V5
 
-<p align="center">
-  <img src="docs/images/uchwyty_3d.png" alt="Uchwyty z druku 3D" width="100%">
-</p>
+[Pliki do druku i montaż](hardware/README.md) · [Model STEP do Fusion](hardware/V5/LPR_V5.step) · [Rozmieszczenie modułów](hardware/V5/V5_Montaz.png)
+
+Domyślna obudowa **V5** mieści Raspberry Pi 5, ekran dotykowy Waveshare 3,5″ DSI LCD (H), AI HAT+ 2 z radiatorem i radar HLK-LD2415H. Ekran jest skierowany do kierowcy, a antena radaru do szyby. Kamera IMX708 ma osobny uchwyt. Taśmę kamery wkłada się od strony otwartej pokrywy przez wycięcie obok USB-A.
+
+![Obudowa PiLPR V5 od strony ekranu i przepust taśmy kamery](hardware/V5/V5_Widok.png)
+
+V5 ma **100 × 80 × 57,6 mm**. W porównaniu ze złożoną V4 jest o 8 mm niższa. Osiem języczków prowadzi pokrywę i podpiera ścianki przy wentylacji. Geometria V5 przeszła kontrolę CAD i cięcie w Bambu Studio. Pierwsza przymiarka fizyczna V5 jest jeszcze przed nami.
 
 ## Jak to działa
 
@@ -159,7 +163,7 @@ pi/                         wszystko, co działa na Raspberry Pi
   narzedzia_testowe/        narzędzia testowe i diagnostyczne, w tym lokalna atrapa panelu www
 training/                   budowa zbiorów z ocenionych odczytów, trening i ocena OCR
   hailo/                    skrypty kwantyzacji dla Hailo Dataflow Compiler
-hardware/                   uchwyty do druku 3D
+hardware/                   obudowa V5, STEP, pliki do druku i uchwyty
 docs/                       obrazy, diagramy i notatki techniczne
 ```
 
