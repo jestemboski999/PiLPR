@@ -84,7 +84,14 @@ Na początku projekt używał kamery USB Kurokesu C1 PRO. Ta ścieżka nadal ist
 
 W obudowie **100 × 80 × 57,6 mm** mieszczą się Raspberry Pi 5, AI HAT+ 2 z radiatorem, ekran i radar. Kamerę IMX708 mocujesz osobno, żeby ustawić kadr niezależnie od ekranu. Taśmę kamery wyprowadzasz obok USB-A.
 
-[Pliki 3MF i instrukcja montażu](hardware/README.md) · [Model STEP](hardware/V5/LPR_V5.step) · [Widok rozstrzelony](hardware/V5/V5_Montaz.png)
+[Pliki 3MF i instrukcja montażu](hardware/README.md) · [Model STEP](hardware/V5/LPR_V5.step)
+
+<details>
+<summary>Zobacz, jak ekran, Raspberry Pi 5 i Hailo mieszczą się w obudowie</summary>
+
+![Pokrywa, radar, płyta nośna, AI HAT+ 2 z radiatorem, Raspberry Pi 5, ekran DSI i korpus](hardware/V5/V5_Montaz.png)
+
+</details>
 
 ## Jak to działa
 

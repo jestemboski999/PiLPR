@@ -23,3 +23,5 @@ Skrypt korzysta z Pythona, VTK, NumPy, Pillow i czcionki VT323. W katalogu głó
 ```sh
 python docs/obrazy_demo/enclosure.py /path/to/VT323-Regular.ttf
 ```
+
+Widok rozstrzelony korzysta z przezroczystej warstwy `electronics.png` wyrenderowanej z modeli CAD wyświetlacza, Raspberry Pi 5 i AI HAT+ 2. Do odtworzenia ilustracji wystarczy dołączona warstwa. Aby wygenerować ją ponownie, jako drugi argument po ścieżce do czcionki podaj katalog z plikami `Ekran.ply`, `Pi5.ply` i `HAT.ply` w położeniu montażowym V5 (mm). Osobne modele płytek nie są częścią repozytorium.

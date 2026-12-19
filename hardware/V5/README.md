@@ -43,7 +43,8 @@ The display is at the bottom of the diagram, with USB-A on the left. The convert
 
 ## Assembly
 
-![Exploded view from rear cover to display, with fasteners and locating tabs](V5_Montaz_en.png)
+![Rear cover, radar, carrier, AI HAT+ 2 with heatsink, Raspberry Pi 5, DSI touchscreen and body](V5_Montaz_en.png)
+The windscreen side is on the left. The Hailo-10H sits under the heatsink on the AI HAT+ 2. The PCIe ribbon connects the HAT to the Raspberry Pi 5, and the DSI ribbon connects the touchscreen to the Pi. Cables are omitted for clarity.
 
 1. Disconnect power. Fit four M3 heat-set inserts, 5–6 mm long, into the rear corners of the body (Ø4.1 × 7 mm holes). Fit four M2 inserts, 4 mm long, into the short hollow bosses on the HAT side of the carrier (Ø3.15 × 4.6 mm). Leave the solid posts and carrier corner holes clear.
 2. Fit the top modules and route the wiring. Connect the display, Pi and HAT with the original 18 mm HAT standoffs. USB-C faces down. Lay the 16 mm camera ribbon in the open 23 × 6 mm notch beside USB-A. Leave a gentle bend and keep the cable clear of the seam.

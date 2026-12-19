@@ -36,7 +36,8 @@ Patrząc od góry, ustaw ekran od swojej strony i USB-A po lewej. Przymierz gło
 
 ### Kolejność montażu
 
-![Pokrywa, radar, płyta nośna i korpus w kolejności od szyby do ekranu](V5/V5_Montaz.png)
+![Pokrywa, radar, płyta nośna, AI HAT+ 2 z radiatorem, Raspberry Pi 5, ekran DSI i korpus](V5/V5_Montaz.png)
+Na rysunku od lewej widać tył obudowy od strony szyby. Hailo-10H znajduje się pod radiatorem na AI HAT+ 2. Taśma PCIe łączy nakładkę z Raspberry Pi 5, a taśma DSI łączy ekran z Pi. Dla czytelności pominięto przewody.
 
 1. Przy odłączonym zasilaniu wtop cztery inserty M3 długości 5–6 mm w narożniki korpusu od tyłu. Cztery M2 długości 4 mm wtop w krótkie kołnierze płyty od strony HAT. Pełne podpory pozostaw bez wkładek.
 2. Przymierz moduły, podłącz ekran, Pi i HAT na dystansach 18 mm. Ułóż taśmę kamery 16 mm w otwartym przepuście 23 × 6 mm przy USB-A. Sprawdź, czy płyta nie przyciska taśmy.

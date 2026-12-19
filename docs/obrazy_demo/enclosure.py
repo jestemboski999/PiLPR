@@ -98,18 +98,69 @@ def radar(dz):
             box((x-1.42,x+1.42,y-1,y+1,-53.72,-53.65),vhs.ZLOTY,dz)
 
 
+# Transparent CAD render for builds without the separate board meshes.
+STACK = Path(__file__).with_name("electronics.png")
+
+
+def boards(folder):
+    """The PLYs share the same millimetre coordinates as the assembled case."""
+    from vtk.util.numpy_support import vtk_to_numpy
+    for name, distance in [("Ekran", 125), ("Pi5", 197), ("HAT", 254)]:
+        reader = vtk.vtkPLYReader()
+        reader.SetFileName(str(folder / (name + ".ply")))
+        reader.Update()
+        data = reader.GetOutput()
+        if not data.GetNumberOfCells():
+            raise ValueError(f"Missing board geometry for {name}")
+        centers = vtk.vtkCellCenters()
+        centers.SetInputData(data)
+        centers.Update()
+        x, y, z = vtk_to_numpy(centers.GetOutput().GetPoints().GetData()).T
+        colors = np.full((len(z), 3), (62, 70, 91), dtype=np.uint8)
+        if name == "Pi5":
+            colors[(z > -12.4) & (z < -10.4)] = (71, 183, 130)
+            colors[(x < -25) & (z <= -12.4)] = (180, 187, 211)
+            colors[(y > 22) & (z < -14)] = vhs.ZLOTY
+        elif name == "HAT":
+            colors[(z < -29.8) & (z > -31.7)] = (53, 162, 137)
+            colors[z < -33] = (131, 147, 177)
+            colors[z > -29.8] = (225, 175, 85)
+        else:
+            colors[z < -3] = (95, 119, 170)
+            colors[z < -7] = vhs.ZLOTY
+        data.GetCellData().SetScalars(numpy_to_vtk(colors, deep=True))
+        actor = show(data, (255, 255, 255), distance)
+        actor.GetMapper().SetScalarModeToUseCellData()
+        actor.GetMapper().ScalarVisibilityOn()
+
+
 def render(view):
     body = (144,133,164)
     lid = (151,144,177)
     if view == "tabs":
         show(mesh(3),lid)
         ctr,eye,span = (2,2.5,-50),(.35,-.65,1),108
-    elif view == "exploded":
-        show(mesh(1),body)
-        show(mesh(2),vhs.CYJAN,71)
-        radar(130)
-        show(mesh(3),lid,203)
-        ctr,eye,span = (0,2.5,-127),(-1,.36,-.62),162
+    elif view in ("exploded", "boards"):
+        if view == "boards":
+            boards(Path(sys.argv[2]))
+        else:
+            show(mesh(1),body)
+            show(mesh(2),vhs.CYJAN,329)
+            radar(401)
+            for x in (-24.25, 24.25):
+                for y in (-28.75, 35.75):
+                    ring = vtk.vtkDiskSource()
+                    ring.SetInnerRadius(1.25)
+                    ring.SetOuterRadius(2.6)
+                    ring.SetCircumferentialResolution(36)
+                    spacer = vtk.vtkLinearExtrusionFilter()
+                    spacer.SetInputConnection(ring.GetOutputPort())
+                    spacer.SetExtrusionTypeToVectorExtrusion()
+                    spacer.SetVector(0, 0, 4.54)
+                    spacer.Update()
+                    show(spacer.GetOutput(), vhs.ZLOTY).SetPosition(x, y, -424)
+            show(mesh(3),lid,470)
+        ctr,eye,span = (0,2.5,-267),(-1,.32,-.64),195
     else:
         show(mesh(1),body)
         show(mesh(3),lid)
@@ -130,7 +181,7 @@ def render(view):
                 box((-70,-48,y,y+.24,-43.39,-43.35),vhs.ZLOTY)
             ctr,eye,span = (0,2.5,-26),(-.93,.44,-1),137
     h = 1460
-    w = 3000 if view == "exploded" else 2100
+    w = 4140 if view in ("exploded", "boards") else 2100
     win.SetSize(w,h)
     cam = ren.GetActiveCamera()
     cam.SetFocalPoint(*ctr)
@@ -148,6 +199,12 @@ def render(view):
     a = vtk_to_numpy(shot.GetOutput().GetPointData().GetScalars()).reshape(h,w,4)
     img = Image.fromarray(a[::-1].copy())
     ren.RemoveAllViewProps()
+    if view == "boards":
+        img.save(STACK, optimize=True)
+        return img
+    if view == "exploded":
+        with Image.open(STACK) as layer:
+            return Image.alpha_composite(img, layer)
     return img.crop(img.getbbox())
 
 
@@ -183,6 +240,8 @@ def save(name):
     vhs.linie(page,4,.14).save(DIR/(name+".png"),optimize=True)
 
 
+if len(sys.argv) > 2:
+    render("boards")
 front,rear,exp,tabs = map(render,["front","rear","exploded","tabs"])
 win.Finalize()
 for en in (False,True):
@@ -195,10 +254,21 @@ for en in (False,True):
     text(1420,857,"RADAR  /  HLK-LD2415H",55,vhs.TEKST,"mm")
     save("V5_Widok"+suffix)
     sheet("ASSEMBLY" if en else "MONTAŻ","V5   /   3MF + STEP",1220)
-    place(exp,(960,483),(1640,635))
-    labels = ["COVER","RADAR","CARRIER","BODY"] if en else ["POKRYWA","RADAR","PŁYTA","KORPUS"]
-    for x,label,col in zip([499,760,993,1340],labels,[vhs.TEKST,vhs.ZLOTY,vhs.CYJAN,vhs.TEKST]):
-        text(x,847,label,52,col,"mm")
+    place(exp,(960,499),(1920,678))
+    labels = [
+        (211, "COVER" if en else "POKRYWA", vhs.TEKST),
+        (413, "RADAR", vhs.ZLOTY),
+        (643, "CARRIER" if en else "PŁYTA", vhs.CYJAN),
+        (898, "AI HAT+ 2", vhs.ZLOTY),
+        (1130, "RASPBERRY PI 5", vhs.ZIELONY),
+        (1365, 'DSI 3.5"' if en else 'DSI 3,5"', vhs.CYJAN),
+        (1670, "BODY" if en else "KORPUS", vhs.TEKST),
+    ]
+    for x,label,col in labels:
+        text(x,860,label,42,col,"mm")
+    text(887,211,"HAILO-10H",51,vhs.ZLOTY,"mm")
+    d.line((887,251,887,306,839,354,839,420),vhs.ZLOTY,3)
+    d.ellipse((832,413,846,427),vhs.ZLOTY)
     d.line((72,910,1848,910),vhs.RAMKA,2)
     place(tabs,(267,1064),(335,251))
     text(515,1014,"8 LOCATING TABS" if en else "8 JĘZYCZKÓW",51,vhs.CYJAN)

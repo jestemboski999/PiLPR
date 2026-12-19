@@ -84,7 +84,14 @@ The project started with a Kurokesu C1 PRO USB camera. That code path still exis
 
 The **100 × 80 × 57.6 mm** enclosure holds the Raspberry Pi 5, AI HAT+ 2 with heatsink, touchscreen and radar. The IMX708 mounts separately so you can aim the camera independently of the display. Its ribbon cable exits next to the USB-A ports.
 
-[3MF files and assembly guide](hardware/V5/README.md) · [STEP model](hardware/V5/LPR_V5.step) · [Exploded view](hardware/V5/V5_Montaz_en.png)
+[3MF files and assembly guide](hardware/V5/README.md) · [STEP model](hardware/V5/LPR_V5.step)
+
+<details>
+<summary>See how the touchscreen, Raspberry Pi 5 and Hailo fit inside</summary>
+
+![Rear cover, radar, carrier, AI HAT+ 2 with heatsink, Raspberry Pi 5, DSI touchscreen and body](hardware/V5/V5_Montaz_en.png)
+
+</details>
 
 ## How it works
 
